@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aero-Dome Watchtower</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🌍 Aero-Dome Watchtower</h1>
+                <p class="subtitle">Real-time IoT monitoring system</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat">
+                    <span class="stat-label">Devices</span>
+                    <span class="stat-value" id="deviceCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Active Alerts</span>
+                    <span class="stat-value alert" id="alertCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Readings</span>
+                    <span class="stat-value" id="readingCount">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Devices Panel -->
+            <section class="panel devices-panel">
+                <h2>📡 Registered Devices</h2>
+                <div id="devicesList" class="devices-list">
+                    <p class="placeholder">Loading devices...</p>
+                </div>
+            </section>
+
+            <!-- Real-time Data Panel -->
+            <section class="panel">
+                <h2>📊 Latest Readings</h2>
+                <div id="readingsPanel" class="readings-grid">
+                    <p class="placeholder">Select a device</p>
+                </div>
+            </section>
+
+            <!-- Chart Panel -->
+            <section class="panel chart-panel">
+                <h2>📈 24-Hour Trends</h2>
+                <div class="chart-controls">
+                    <select id="chartMetric">
+                        <option value="temperature">Temperature</option>
+                        <option value="humidity">Humidity</option>
+                        <option value="soil_moisture">Soil Moisture</option>
+                        <option value="battery_voltage">Battery Voltage</option>
+                    </select>
+                    <select id="chartDevice">
+                        <option value="">Select device...</option>
+                    </select>
+                </div>
+                <canvas id="trendsChart"></canvas>
+            </section>
+
+            <!-- Alerts Panel -->
+            <section class="panel alerts-panel">
+                <h2>🚨 Active Alerts</h2>
+                <div id="alertsList" class="alerts-list">
+                    <p class="placeholder">No active alerts</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Aero-Dome Watchtower v1.0 | Connected via WebSocket</p>
+            <span id="connectionStatus" class="connection-status disconnected">Disconnected</span>
+        </footer>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

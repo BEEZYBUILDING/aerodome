@@ -1,0 +1,101 @@
+# =============================================================================
+# Aero-Dome Project .gitignore
+# =============================================================================
+# This file specifies intentionally untracked files that Git should ignore.
+# Never commit secrets, build artifacts, dependencies, or sensitive data.
+
+# ─── SECURITY: Credentials & Secrets ──────────────────────────────────────
+# CRITICAL: Never commit these files!
+include/secrets.h
+.env
+.env.local
+.env.*.local
+
+# ─── PlatformIO Build Artifacts ───────────────────────────────────────────
+.pio/
+.pioenvs/
+.piocache/
+build/
+*.elf
+*.bin
+*.hex
+.clang_complete
+.gcc-flags.json
+
+# ─── IDE Files ───────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.sw[op]
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# ─── Node.js / Watchtower ────────────────────────────────────────────────
+watchtower/node_modules/
+watchtower/npm-debug.log*
+watchtower/yarn-debug.log*
+watchtower/yarn-error.log*
+watchtower/package-lock.json
+watchtower/.pnpm-debug.log*
+
+# Database files (regenerated on server start)
+watchtower/data/watchtower.db
+watchtower/data/watchtower.db-shm
+watchtower/data/watchtower.db-wal
+
+# Watchtower logs
+watchtower/logs/
+watchtower/log/
+
+# ─── Python / PlatformIO CLI ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+ENV/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ─── Git ─────────────────────────────────────────────────────────────────
+*.orig
+*.rej
+*.conflict
+
+# ─── OS Files ────────────────────────────────────────────────────────────
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.lnk
+desktop.ini
+
+# ─── Temporary Files ─────────────────────────────────────────────────────
+*.swp
+*.swo
+*~
+.tmp/
+tmp/
+temp/
+
+# ─── Logs ────────────────────────────────────────────────────────────────
+*.log
+*.logs
+debug.log
