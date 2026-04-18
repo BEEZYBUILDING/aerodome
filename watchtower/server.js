@@ -22,6 +22,7 @@ const WebSocketManager = require('./services/WebSocketManager');
 const ReadingsService = require('./services/ReadingsService');
 const AlertsService = require('./services/AlertsService');
 const DevicesService = require('./services/DevicesService');
+const SerialBridge = require('./services/SerialBridge');
 
 const app = express();
 const server = http.createServer(app);
@@ -66,6 +67,7 @@ app.use(express.static('public'));
 
 // ─── WebSocket Manager ─────────────────────────────────────────────────────
 let wsManager;
+let serialBridge;
 
 // ─── Error Handling (must come after routes) ────────────────────────────────
 // Will be added during initializeApp after routes are mounted
@@ -79,6 +81,16 @@ async function initializeApp() {
         // Initialize WebSocket manager
         wsManager = new WebSocketManager(server);
         wsManager.startHealthCheck();
+
+        // Initialize Serial Bridge (for USB-connected ESP32)
+        serialBridge = new SerialBridge({
+            serialPath: process.env.SERIAL_PATH || '/dev/ttyUSB0',
+            serialBaud: parseInt(process.env.SERIAL_BAUD || '115200'),
+            deviceId: process.env.DEVICE_ID || 'AERODOME-001',
+            watchtowerUrl: `http://localhost:${process.env.PORT || 3000}`
+        });
+        await serialBridge.connect();
+        logger.info('SerialBridge initialized');
 
         // Initialize services
         const readingsService = new ReadingsService(wsManager);
@@ -130,6 +142,7 @@ async function initializeApp() {
 // ─── Graceful Shutdown ────────────────────────────────────────────────────
 process.on('SIGINT', async () => {
     logger.info('SIGINT received, shutting down gracefully');
+    if (serialBridge) await serialBridge.disconnect();
     await db.close();
     process.exit(0);
 });

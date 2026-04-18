@@ -100,6 +100,16 @@ static bool readAllSensors() {
         LOG_W("MAIN", "Sensor fault — dht=%d soil=%d", dhtOk, soilOk);
     }
 
+    // === SENSOR DATA (JSON) — for serial bridge consumption ===
+    LOG_I("SENSOR", "JSON|{\"temp\":%.1f,\"hum\":%.1f,\"soil\":%.1f,\"light\":%.0f,\"batt\":%.2f,\"ts\":%lu}",
+        envData.temperature_c,
+        envData.humidity_pct,
+        envData.soil_moisture_pct,
+        envData.light_lux,
+        envData.battery_voltage_v,
+        envData.timestamp_ms
+    );
+
     return !envData.sensor_fault;
 }
 
